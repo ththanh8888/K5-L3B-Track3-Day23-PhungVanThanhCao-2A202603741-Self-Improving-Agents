@@ -1,8 +1,12 @@
 {
-  "target_cluster": "_(điền)_",
-  "hypothesis": "_(điền)_",
-  "lesson": "_(điền)_",
-  "evidence_task_ids": [],
-  "predicted_delta_pp": null,
-  "predicted_token_change_pct": null
+  "evidence_task_ids": [
+    "dev-chunk-50ce085b3a",
+    "dev-chunk-5a0b7d48d0",
+    "dev-chunk-f227677edf"
+  ],
+  "hypothesis": "In all 3 dev chunk tasks (dev-chunk-50ce085b3a, dev-chunk-5a0b7d48d0, dev-chunk-f227677edf) v0 passes the visible example but the evaluator fails on edge_empty. Each issue says 'Reject empty input and nonpositive size', yet the v0 prompt has no chunk-specific guidance, so the repair fixes batching but does not raise for an empty list or a nonpositive size.",
+  "lesson": "When an issue says to reject empty input or a nonpositive size, raise ValueError for an empty items list and for size <= 0 before building any batch. Still keep the final partial batch.",
+  "predicted_delta_pp": 10,
+  "predicted_token_change_pct": 10,
+  "target_cluster": "chunk:edge_empty"
 }
