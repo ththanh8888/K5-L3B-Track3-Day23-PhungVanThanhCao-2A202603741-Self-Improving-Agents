@@ -4,8 +4,8 @@
 
 | Mục | Ghi nhận |
 |---|---|
-| Mode và model thực dùng | _(điền)_ |
-| Lý do chọn ngưỡng trước val | _(điền)_ |
+| Mode và model thực dùng | `mock` (offline, 0 USD), model ghi trong trace `qwen/qwen3-coder-30b-a3b-instruct`. Chạy trên Windows 10, Python 3.12.13. |
+| Lý do chọn ngưỡng trước val | Chốt và commit trước khi có ứng viên, chưa xem số val. `min_net_gain = 4`: trên 40 cặp, b − c ≥ 4 tương ứng +10 pp, đủ rõ so với dao động của val nhỏ. `max_broken = 2`: tăng ròng không được che việc làm hỏng nhiều bài (≤ 5 % số cặp). `max_protected_broken = 0`, `max_critical = 0`, `smoke_required = 3` cố định: không chấp nhận làm hỏng bài quan trọng hay lỗi chạy. `max_token_increase_pct = 20`: một lesson 1–3 câu chỉ nên thêm ít token, chặn kiểu "cải thiện" bằng nhồi context. `require_significance = false`, `alpha = 0.10`: với 40 cặp, McNemar có lực thấp, nên vẫn báo p và CI 90 % nhưng quyết định dựa trên b, c và ngưỡng cứng. |
 | Có dùng ứng viên mẫu hoặc sửa tay không | _(điền)_ |
 
 ## Bảng từ bằng chứng
